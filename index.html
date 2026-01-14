@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldPass | Premium Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>ShieldPass</h1>
+            <p>Generate bulletproof passwords instantly.</p>
+        </header>
+
+        <section class="glass-card">
+            <div class="password-display">
+                <input type="text" id="password-output" readonly placeholder="Click Generate">
+                <div class="actions">
+                    <button id="copy-btn" title="Copy to Clipboard">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                    <button id="refresh-btn" title="Regenerate">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="strength-meter">
+                <div class="strength-bar">
+                    <div id="strength-fill"></div>
+                </div>
+                <span id="strength-text">Strength: Wait for it...</span>
+            </div>
+
+            <div class="options">
+                <div class="option-group">
+                    <label>Password Length: <span id="length-val">16</span></label>
+                    <input type="range" id="length-slider" min="8" max="64" value="16">
+                </div>
+
+                <div class="checkbox-grid">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span class="checkmark"></span> Uppercase (ABC)
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span class="checkmark"></span> Lowercase (abc)
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="checkmark"></span> Numbers (123)
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="symbols" checked>
+                        <span class="checkmark"></span> Symbols (!@#)
+                    </label>
+                </div>
+            </div>
+
+            <button id="generate-btn" class="primary-btn">Generate Password</button>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 ShieldPass. Secure. Private. Fast.</p>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
